@@ -1,0 +1,39 @@
+<main class="min-h-screen bg-background text-foreground font-sans px-4 py-10 sm:px-6">
+  <div class="max-w-2xl mx-auto flex flex-col gap-8">
+
+    <a routerLink="/" class="inline-flex items-center gap-2.5 self-start">
+      <img src="assets/logo-v2-rupee.svg" alt="" class="w-8 h-8" />
+      <span class="text-lg font-bold tracking-tight">Voyage<span class="text-secondary">Ledger</span></span>
+    </a>
+
+    <header class="flex flex-col gap-4">
+      <h1 class="text-3xl font-extrabold tracking-tight">Does Google index web element content?</h1>
+      <p class="leading-relaxed">
+        This page is an experiment. The server sends an empty shell, and JavaScript renders everything here in the
+        browser. The page also contains one custom element, a small product card with light DOM and shadow DOM content.
+      </p>
+      <p class="leading-relaxed">
+        Google's documentation says its renderer flattens the shadow DOM and the light DOM into one page before indexing
+        it. Each part of this page contains one made-up word, so a search for that word shows which part was indexed.
+      </p>
+      <p class="leading-relaxed">
+        The word for ordinary client-rendered text is brimwolket. It sits outside the custom element.
+      </p>
+    </header>
+
+    <!-- The element's own text lives in product-card.element.ts and never in this template. -->
+    <product-card>
+      <p>Cotton shirt. The word for slotted light DOM text is quandrivale.</p>
+    </product-card>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-xl font-bold">How the test works</h2>
+      <p class="leading-relaxed">
+        None of this text is in the HTML the server sends. When the browser runs the scripts, the app renders the page
+        and the product-card tag with its slotted paragraph. The element then attaches an open shadow root with a heading,
+        a slot and one more paragraph. A crawler that doesn't run JavaScript sees none of it.
+      </p>
+    </section>
+
+  </div>
+</main>

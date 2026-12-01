@@ -101,6 +101,15 @@ export const appRoutes: Route[] = [
     data: { title: 'Trip Invitation', noindex: true },
   },
   {
+    // Public experiment: does Google index a client-rendered page and web element content?
+    path: 'web-element-test',
+    loadComponent: () =>
+      import('./features/web-element-test/components/web-element-test/web-element-test').then(
+        (m) => m.WebElementTestPage,
+      ),
+    data: { title: 'Web Element Indexing Test' },
+  },
+  {
     path: '**',
     loadComponent: () =>
       import('./not-found/components/not-found/not-found.component').then((m) => m.NotFoundComponent),
